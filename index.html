@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Presentation - Madonna di Campiglio Ski Area</title>
+
+  <style>
+
+    /* CSS custom properties (stylesheetbeasier to manage) */
+    :root {
+      /* Colour palette and reusable values*/
+      --primary: #0d3b66;
+      --primary-2: #14558f;
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --soft: #eef3f8;
+      --text: #1f2d3d;
+      --muted: #5d6d7e;
+      --shadow: 0 10px 30px rgba(0,0,0,.10);
+      --radius: 18px;
+    }
+    /* Global rules */
+    * { box-sizing: border-box; } /* sizing more predictable */
+    html { scroll-behavior: smooth; } /* smooth scroll when clicking anchors*/
+    /* default visual style of the page */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg); /* uses variables*/
+      color: var(--text);
+      line-height: 1.6;
+    }
+    /* Top bar and footer style */
+    .topbar, .footer {
+      background: var(--primary);
+      color: white;
+    }
+    .topbar {
+      position: sticky; /* Stays on top while scrolling */
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    }
+    /* Stays on top while scrolling */
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    /* Main container (centered layout) */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+     /* Logo + title */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,.2);
+    }
+    /* Navigation links */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: .95rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+    }
+    /* Main visual introduction */
+    .hero {
+      min-height: 78vh; /* fills most of the screen (78%)*/
+      position: relative;
+      display: flex;
+      align-items: center;
+      /* Background image + overlay */
+      background:
+        linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.48)),
+        url('img/campiglio.jpg') center/cover no-repeat;
+      color: white;
+    }
+    /* Background image + overlay */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap: 30px;
+      align-items: center;
+      padding: 72px 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.15);
+      font-size: .9rem;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+    h3 { font-size: 1.2rem; }
+    .lead {
+      font-size: 1.18rem;
+      max-width: 760px;
+      color: rgba(255,255,255,.93);
+      margin-bottom: 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 14px 22px;
+      font-weight: 700;
+    }
+    .btn-light { background: white; color: var(--primary); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.45); color: white; }
+    
+    /* key project data card effects */
+    .hero-card {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card ul { margin: 10px 0 0 18px; padding: 0; }
+    
+    /* to divide page sections */
+    .section { padding: 72px 0; }
+    .section-alt { background: white; }
+    .section-soft { background: var(--soft); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .section-head p { max-width: 700px; color: var(--muted); margin: 0; }
+    
+    /* to display cards in reusable grid system*/
+    .grid-2, .grid-3, .grid-4 { display: grid; gap: 24px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    * Section spacing */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-body { padding: 22px; }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .kpi {
+      padding: 22px;
+      text-align: center;
+    }
+
+    /* used 4 proj statistics */
+    .kpi strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /*  to design the three as a text hierarchy*/
+    .tree {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      font-family: "Courier New", monospace;
+      white-space: pre;
+      line-height: 1.75;
+      color: #123;
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pill {
+      background: #dce9f6;
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+    }
+    .process-step {
+      border-left: 5px solid var(--primary);
+      padding: 18px 18px 18px 20px;
+      background: white;
+      border-radius: 0 14px 14px 0;
+      box-shadow: var(--shadow);
+    }
+    .two-col-text {
+      columns: 2;
+      column-gap: 28px;
+    }
+    .footer { padding: 24px 0; text-align: center; }
+    .muted { color: var(--muted); }
+
+    /* to adapt the laypout to smaller screens (responsive design with media queries) */
+    @media (max-width: 980px) {
+      .hero-grid, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .two-col-text { columns: 1; }
+    }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .hero { min-height: auto; }
+      .hero-grid { padding: 56px 0; }
+      .card img { height: 190px; }
+      .container { width: min(1120px, calc(100% - 24px)); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img src="img/logo copia.jpg" alt="Logo Madonna di Campiglio">
+        <span>Madonna di Campiglio Ski Area</span>
+      </div>
+         <!-- Navigation menu -->
+      <nav class="nav-links">
+          <!-- Anchor links (scroll to sections) -->
+        <a href="#overview">Overview</a>
+        <a href="#structure">Structure</a>
+        <a href="#design">Design</a>
+        <a href="#pages">Pages</a>
+        <a href="#code">Code</a>
+        <a href="#conclusion">Conclusion</a>
+      </nav>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <div class="container hero-grid">
+       <!-- Left content -->
+      <div>
+        <span class="eyebrow">Web Communication Exam</span>
+        <h1>Website Presentation</h1>
+        <p class="lead">
+          Project dedicated to the <strong>Madonna di Campiglio Ski Area</strong>, featuring a clear structure,
+          intuitive navigation and dedicated pages for the four main ski areas: Spinale, Pradalago,
+          Grostè and 5 Laghi.
+        </p>
+    
+      </div>
+        <!-- Right card -->
+      <div class="hero-card">
+        <h3>Key project data</h3>
+        <ul>
+          <li>Multi-page website in HTML, CSS and JavaScript</li>
+          <li>Consistent and recognizable layout</li>
+          <li>Use of Bootstrap for grid and navbar</li>
+          <li>Visual style inspired by the alpine environment</li>
+          <li>Presentation built using only HTML + embedded CSS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <!-- Section title -->
+          <h2>1. Project objective</h2>
+          <p>The website was designed to present the main ski areas of Madonna di Campiglio in a simple and structured way, focusing on three main categories: slopes, lifts and mountain huts.</p>
+        </div>
+      </div> 
+      <!-- Grid with cards -->
+      <div class="grid-4">
+        <div class="card kpi"><strong>5</strong>Main HTML pages</div>
+        <div class="card kpi"><strong>4</strong>Ski areas</div>
+        <div class="card kpi"><strong>3</strong>Categories per area</div>
+        <div class="card kpi"><strong>1</strong>Consistent visual identity</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="structure" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>2. Website structure</h2>
+          <p>The architecture is hierarchical: from the homepage you can access the four ski areas, and from each area you can navigate to three dedicated subsections.</p>
+        </div>
+      </div>
+      <div class="tree">       
+        [ HOME ]
+        │
+        ├──────────────────────────────────────────────
+        │              │              │               │
+        │              │              │               │
+    [ SPINALE ]   [ PRADALAGO ]   [ GROSTÈ ]    [ 5 LAGHI ]
+        │              │              │               │
+        ├─ Lifts       ├─ Lifts       ├─ Lifts        ├─ Lifts
+        ├─ Slopes      ├─ Slopes      ├─ Slopes       ├─ Slopes
+        └─ Huts        └─ Huts        └─ Huts         └─ Huts
+      
+      </div>
+    </div>
+  </section>
+
+  <section id="pages" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>3. Main pages</h2>
+          <p>Each page follows the same visual logic: header with navbar, hero section, introductory area, card-based content and footer.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body">
+            <h3>Home page</h3>
+            <p>Introductory page with hero section, image slider, general presentation text and four cards linking to the ski areas.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Area pages</h3>
+            <p>Each ski area has a dedicated page with hero image, descriptive text and three navigation cards.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Subpages</h3>
+            <p>Internal pages provide more specific content and allow deeper exploration of each aspect.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="design" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>4. Design choices</h2>
+          <p>The project uses a cold alpine palette, immersive images and soft-shadow cards to communicate order and visual quality.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-body">
+          <h3>Visual identity</h3>
+          <p><strong>Dark blue</strong> for navbar and footer, <strong>light backgrounds</strong> for readability.</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>Usability</h3>
+          <p>Navigation is linear and repeated across all pages, making the site intuitive and easy to explore.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="code" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>5. Technical structure</h2>
+          <p>The site combines HTML, CSS, Bootstrap and JavaScript.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="process-step">
+          <h3>HTML</h3>
+          <p>Defines the structure and content.</p>
+        </div>
+        <div class="process-step">
+          <h3>CSS</h3>
+          <p>Manages layout, colors and style.</p>
+        </div>
+        <div class="process-step">
+          <h3>Bootstrap</h3>
+          <p>Used for responsive grid and navbar.</p>
+        </div>
+        <div class="process-step">
+          <h3>JavaScript</h3>
+          <p>Used only for the homepage image slider.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>6. Conclusion</h2>
+          <p>The project demonstrates the ability to structure content, build a consistent layout and integrate HTML, CSS, Bootstrap and JavaScript.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      HTML Presentation — Camilla Francini — Web Communication
+    </div>
+  </footer>
+</body>
+</html>
